@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const { signupHandler, loginHandler, logoutHandler } = require("../controller/auth.controller");
+const { signupHandler, loginHandler, logoutHandler, getmeHandler } = require("../controller/auth.controller");
+const { authUser } = require("../middleware/auth.middleware");
 
 /**
  * @route POST /api/auth/signup
@@ -26,7 +27,16 @@ router.post("/login", loginHandler);
  * @access Public
  * @description Clear the cookie from client side and blacklist the token
  */
-router.post("/logout", logoutHandler);
+router.get("/logout", logoutHandler);
+
+
+/**
+ * @route GET /api/auth/get-me
+ * @name Getme
+ * @access Public
+ * @description get the current loggin user details
+ */
+router.get("/get-me", authUser, getmeHandler);
 
 
 

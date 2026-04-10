@@ -108,25 +108,59 @@ const loginHandler = async (req, res) => {
  * @route GET /api/auth/logout
  * @name logoutHandler
  * @access Public
- * @description 
- * @returns 
+ * @description Cleqr the cookie from client side and add into the blacklist 
+ * @returns [status, message ]
  */
 const logoutHandler = async (req, res) => {
-    const token = req.cookies.token;
+    try {
+        const token = req.cookies.token;
 
-    if (token) {
-        await tokenBlacklistModel.create({ token });
+        if (token) {
+            await tokenBlacklistModel.create({ token });
+        }
+
+        res.clearCookie("token");
+
+        return res.status(200).json({
+            success: true,
+            message: "User loggedout successfully",
+        });
+    } catch (error) {
+        console.log(`Error in logout ${error}`)
     }
-
-    res.clearCookie("token");
-
-    return res.status(200).json({
-        message: "User loggedout successfully",
-    });
 }
+
+
+/**
+ * @route GET /api/auth/logout
+ * @name getmeHandler
+ * @access privet
+ * @description get the current user details
+ * @returns [id, username, email]
+ */
+const getmeHandler = async (req, res) => {
+    try {
+        const user = await userModel.findById(req.user.id)
+        return res.status(200).json({
+            success: true,
+            message: "User details fetched successfully",
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        })
+    } catch (error) {
+        console.log(`Error to fetch user details ${error}`);
+    }
+}
+
+
+
 
 module.exports = {
     signupHandler,
     loginHandler,
     logoutHandler,
+    getmeHandler,
 }
