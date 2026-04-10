@@ -1,7 +1,7 @@
 const userModel = require("../models/user.models");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-
+const tokenBlacklistModel = require("../models/blacklist.model");
 
 /**
  * @route POST /api/auth/register
@@ -104,7 +104,29 @@ const loginHandler = async (req, res) => {
 
 }
 
+/**
+ * @route GET /api/auth/logout
+ * @name logoutHandler
+ * @access Public
+ * @description 
+ * @returns 
+ */
+const logoutHandler = async (req, res) => {
+    const token = req.cookies.token;
+
+    if (token) {
+        await tokenBlacklistModel.create({ token });
+    }
+
+    res.clearCookie("token");
+
+    return res.status(200).json({
+        message: "User loggedout successfully",
+    });
+}
+
 module.exports = {
     signupHandler,
     loginHandler,
+    logoutHandler,
 }
