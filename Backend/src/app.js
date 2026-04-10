@@ -7,7 +7,7 @@ app.use(cookieParser())
 
 
 /* Require Routes */
-const authRouter = require("../src/routes/auth.routes");
+const authRouter = require("./routes/auth.routes");
 
 /**
  * @route POST /api/auth
