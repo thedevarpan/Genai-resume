@@ -45,7 +45,12 @@ const signupHandler = async (req, res) => {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token);
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
+        maxAge: 24 * 60 * 60 * 1000,
+    });
 
     return res.status(201).json({
         id: createdUser._id,
@@ -85,12 +90,17 @@ const loginHandler = async (req, res) => {
     }
 
     const token = jwt.sign(
-        { id: findUser._id, username: findUser._id },
+        { id: findUser._id, username: findUser.username },
         process.env.JWT_SECRET,
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token);
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
+        maxAge: 24 * 60 * 60 * 1000,
+    });
 
     return res.status(200).json({
         success: true,
@@ -119,7 +129,11 @@ const logoutHandler = async (req, res) => {
             await tokenBlacklistModel.create({ token });
         }
 
-        res.clearCookie("token");
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+        });
 
         return res.status(200).json({
             success: true,

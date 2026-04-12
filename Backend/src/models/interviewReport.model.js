@@ -1,0 +1,94 @@
+const mongoose = require("mongoose");
+
+
+const technicalQuestionSchema = new mongoose.Schema({
+    question: {
+        type: String,
+        required: [true, "Technical question is required"]
+    },
+    intention: {
+        type: String,
+        required: [true, "Intention is required"],
+    },
+    answer: {
+        type: String,
+        required: [true, "Answer is required"]
+    }
+}, { _id: false })
+
+
+const preparationPlanSchema = new mongoose.Schema({
+    day: {
+        type: Number,
+        required: [true, "Day is required"]
+    },
+    focus: {
+        type: String,
+        required: [true, "Focus is required"]
+    },
+    tasks: {
+        type: String,
+        required: true,
+    },
+}, { _id: false })
+
+
+const behavioralQuestionSchema = new mongoose.Schema({
+    question: {
+        type: String,
+        required: [true, "Behavioral Question question is required"]
+    },
+    intention: {
+        type: String,
+        required: [true, "Intention is required"],
+    },
+    answer: {
+        type: String,
+        required: [true, "Answer is required"]
+    }
+}, { _id: false });
+
+
+const skillGapsSchema = new mongoose.Schema({
+    question: {
+        type: String,
+        required: [true, "Skill is required"]
+    },
+    intention: {
+        type: String,
+        required: [true, "Intention is required"],
+    },
+    answer: {
+        type: String,
+        required: [true, "Answer is required"]
+    }
+}, { _id: false })
+
+
+const interviewReportSchema = new mongoose.Schema({
+
+    jobDescription: {
+        type: String,
+        required: [true, "Job description is required"]
+    },
+    resume: {
+        type: String
+    },
+    selfDescription: {
+        type: String,
+    },
+    matchScore: {
+        type: Number,
+        min: 0,
+        max: 100
+    },
+    technicalQuestions: [technicalQuestionSchema],
+    behavioralQuestion: [behavioralQuestionSchema],
+    skillGaps: [skillGapsSchema],
+    preparationPlan: [preparationPlanSchema]
+
+}, { timestamps: true });
+
+
+
+module.exports = mongoose.model("InterviewModel", interviewReportSchema)
