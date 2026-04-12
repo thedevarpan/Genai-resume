@@ -15,6 +15,7 @@ app.use(cors({
 
 /* Require Routes */
 const authRouter = require("./routes/auth.routes");
+const interviewRouter = require("./routes/interview.routes");
 
 /**
  * @route POST /api/auth
@@ -23,6 +24,15 @@ const authRouter = require("./routes/auth.routes");
  * @description 
  */
 app.use("/api/auth", authRouter);
+
+/**
+ * @route POST /api/interview
+ * @name interviewRoutes
+ * @access Privet
+ * @description 
+ */
+app.use("/app/interview", interviewRouter);
+
 
 
 module.exports = app;
