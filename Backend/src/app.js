@@ -31,7 +31,7 @@ app.use("/api/auth", authRouter);
  * @access Privet
  * @description 
  */
-app.use("/app/interview", interviewRouter);
+app.use("/api/interview", interviewRouter);
 
 
 
