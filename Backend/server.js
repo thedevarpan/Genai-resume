@@ -7,7 +7,7 @@ const generateInterviewReport = require("./src/services/ai.service");
 
 
 connectToDB();
-// generateInterviewReport({ resume, selfDescription, jobDescription });
+generateInterviewReport({ resume, selfDescription, jobDescription });
 
 
 
